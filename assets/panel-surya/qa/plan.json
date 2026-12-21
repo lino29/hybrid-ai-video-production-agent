@@ -1,0 +1,481 @@
+{
+  "width": 1280,
+  "height": 720,
+  "frames": 1800,
+  "fps": 30,
+  "voice": true,
+  "approval": false,
+  "composition": "PanelSurya",
+  "shots": [
+    {
+      "id": "S01",
+      "goal": "Bagaimana cahaya matahari bisa menyalakan lampu?",
+      "proof": "Lampu terlihat menyala",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K01",
+          "line": 1,
+          "quote": "Bagaimana cahaya matahari bisa menyalakan lampu?",
+          "word": "cahaya",
+          "at": 0.91,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "menyala",
+          "state": {
+            "menyala": true
+          },
+          "target": "lampu",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 0,
+      "to": 232
+    },
+    {
+      "id": "S02",
+      "goal": "Di dalam panel,",
+      "proof": "Sorot panel lalu buka penampang",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K02",
+          "line": 2,
+          "quote": "Di dalam panel,",
+          "word": "panel",
+          "at": 8.93,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "buka",
+          "state": {
+            "menyala": true
+          },
+          "target": "panel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 232,
+      "to": 286
+    },
+    {
+      "id": "S03",
+      "goal": "terdapat bahan semikonduktor,",
+      "proof": "Penampang mendekat",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K03",
+          "line": 3,
+          "quote": "terdapat bahan semikonduktor,",
+          "word": "bahan",
+          "at": 10.0,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "terbuka",
+          "state": {
+            "menyala": true
+          },
+          "target": "sel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 286,
+      "to": 340
+    },
+    {
+      "id": "S04",
+      "goal": "misalnya silikon.",
+      "proof": "Letak lapisan silikon",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K04",
+          "line": 4,
+          "quote": "misalnya silikon.",
+          "word": "silikon",
+          "at": 11.36,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "terbuka",
+          "state": {
+            "terbuka": true
+          },
+          "target": "sel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 340,
+      "to": 406
+    },
+    {
+      "id": "S05",
+      "goal": "Cahaya yang diserap memberi energi kepada elektron.",
+      "proof": "Foton mendekati sel",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K05",
+          "line": 5,
+          "quote": "Cahaya yang diserap memberi energi kepada elektron.",
+          "word": "diserap",
+          "at": 14.04,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "serap",
+          "state": {
+            "terbuka": true
+          },
+          "target": "sel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 406,
+      "to": 549
+    },
+    {
+      "id": "S06",
+      "goal": "Medan listrik internal membantu memisahkan muatan.",
+      "proof": "Arah pemisahan muatan",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K06",
+          "line": 6,
+          "quote": "Medan listrik internal membantu memisahkan muatan.",
+          "word": "memisahkan",
+          "at": 19.66,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "pisah",
+          "state": {
+            "terbuka": true
+          },
+          "target": "sel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 549,
+      "to": 699
+    },
+    {
+      "id": "S07",
+      "goal": "Elektron dan lubang bermuatan positif",
+      "proof": "Dua jenis muatan tampak",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K07",
+          "line": 7,
+          "quote": "Elektron dan lubang bermuatan positif",
+          "word": "Elektron",
+          "at": 23.31,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "terbuka",
+          "state": {
+            "terbuka": true
+          },
+          "target": "sel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 699,
+      "to": 748
+    },
+    {
+      "id": "S08",
+      "goal": "bergerak ke sisi yang berbeda.",
+      "proof": "Muatan bergerak berlawanan",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K08",
+          "line": 8,
+          "quote": "bergerak ke sisi yang berbeda.",
+          "word": "bergerak",
+          "at": 25.08,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "pisahLagi",
+          "state": {
+            "terbuka": true
+          },
+          "target": "sel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 748,
+      "to": 915
+    },
+    {
+      "id": "S09",
+      "goal": "Dalam rangkaian tertutup,",
+      "proof": "Jalur tertutup ke lampu",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K09",
+          "line": 9,
+          "quote": "Dalam rangkaian tertutup,",
+          "word": "rangkaian",
+          "at": 30.6,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "menyala",
+          "state": {
+            "menyala": true
+          },
+          "target": "kabel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 915,
+      "to": 964
+    },
+    {
+      "id": "S10",
+      "goal": "elektron mengalir melalui kabel dan lampu.",
+      "proof": "Aliran menuju lampu",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K10",
+          "line": 10,
+          "quote": "elektron mengalir melalui kabel dan lampu.",
+          "word": "elektron",
+          "at": 32.18,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "menyala",
+          "state": {
+            "menyala": true
+          },
+          "target": "kabel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 964,
+      "to": 1086
+    },
+    {
+      "id": "S11",
+      "goal": "Panel menghasilkan listrik arus searah.",
+      "proof": "Panel dan rangkaian utuh",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K11",
+          "line": 11,
+          "quote": "Panel menghasilkan listrik arus searah.",
+          "word": "Panel",
+          "at": 36.21,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "menyala",
+          "state": {
+            "menyala": true
+          },
+          "target": "panel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 1086,
+      "to": 1204
+    },
+    {
+      "id": "S12",
+      "goal": "Saat cahaya dihalangi,",
+      "proof": "Penghalang mulai menutup",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K12",
+          "line": 12,
+          "quote": "Saat cahaya dihalangi,",
+          "word": "cahaya",
+          "at": 40.63,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "tudung",
+          "state": {
+            "menyala": true
+          },
+          "target": "panel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 1204,
+      "to": 1264
+    },
+    {
+      "id": "S13",
+      "goal": "pembangkitan listrik berkurang.",
+      "proof": "Pembangkitan berkurang",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K13",
+          "line": 13,
+          "quote": "pembangkitan listrik berkurang.",
+          "word": "berkurang",
+          "at": 42.2,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "tertutup",
+          "state": {
+            "tertutup": true
+          },
+          "target": "panel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 1264,
+      "to": 1354
+    },
+    {
+      "id": "S14",
+      "goal": "Tanpa cahaya dan tanpa baterai,",
+      "proof": "Keadaan tanpa sumber cahaya",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K14",
+          "line": 14,
+          "quote": "Tanpa cahaya dan tanpa baterai,",
+          "word": "cahaya",
+          "at": 45.19,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "tertutup",
+          "state": {
+            "menyala": false
+          },
+          "target": "lampu",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 1354,
+      "to": 1413
+    },
+    {
+      "id": "S15",
+      "goal": "lampu padam.",
+      "proof": "Filamen padam",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K15",
+          "line": 15,
+          "quote": "lampu padam.",
+          "word": "lampu",
+          "at": 47.16,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "tertutup",
+          "state": {
+            "menyala": false
+          },
+          "target": "lampu",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 1413,
+      "to": 1509
+    },
+    {
+      "id": "S16",
+      "goal": "Panel mengubah energi cahaya menjadi energi listrik.",
+      "proof": "Cahaya kembali mengenai panel",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K16",
+          "line": 16,
+          "quote": "Panel mengubah energi cahaya menjadi energi listrik.",
+          "word": "Panel",
+          "at": 50.51,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "menyala",
+          "state": {
+            "menyala": true
+          },
+          "target": "panel",
+          "minWidth": 0.018,
+          "ongoing": true
+        }
+      ],
+      "from": 1509,
+      "to": 1650
+    },
+    {
+      "id": "S17",
+      "goal": "Mengapa lampu padam ketika panel ditutup?",
+      "proof": "Pertanyaan dengan ulangan penutupan",
+      "expect": {
+        "valid": true
+      },
+      "cues": [
+        {
+          "id": "K17",
+          "line": 17,
+          "quote": "Mengapa lampu padam ketika panel ditutup?",
+          "word": "padam",
+          "at": 55.98,
+          "tol": 0.2,
+          "hold": 10,
+          "action": "soal",
+          "state": {
+            "valid": true
+          },
+          "target": "panel",
+          "minWidth": 0.018
+        }
+      ],
+      "from": 1650,
+      "to": 1800
+    }
+  ]
+}

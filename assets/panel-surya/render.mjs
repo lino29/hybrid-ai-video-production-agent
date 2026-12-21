@@ -1,0 +1,40 @@
+import os from 'node:os';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+const [mode, arg] = process.argv.slice(2);
+const read = file => {try{return fs.readFileSync(file,'utf8').trim()}catch{return ''}};
+const [quota,period]=read('/sys/fs/cgroup/cpu.max').split(' ').map(Number);
+const cpu=Math.min(os.availableParallelism(), quota>0 && period>0 ? Math.max(1,Math.floor(quota/period)) : Infinity);
+const limit=Number(read('/sys/fs/cgroup/memory.max'));
+const free=Math.min(os.freemem(),limit>0?Math.max(0,limit-Number(read('/sys/fs/cgroup/memory.current'))):Infinity);
+const cap=Number(process.env.RENDER_WORKERS || 4);
+if(!Number.isInteger(cap)||cap<1)throw Error('RENDER_WORKERS harus bilangan bulat positif');
+const workers=Math.max(1,Math.min(4,cpu,cap,Math.floor(free/2**31)));
+const audio=mode==='final' || (mode==='preview' && arg==='--audio');
+console.log({cpu,freeMiB:Math.floor(free/2**20),workers,crf:16,audio});
+if(mode==='profil')process.exit(0);
+if(!['final','preview','foto'].includes(mode))throw Error('Pilih profil, preview, foto, atau final');
+const run=(args)=>{
+ const result=spawnSync(process.execPath,args,{stdio:'inherit'});
+ if(result.error)throw result.error;
+ if(result.status!==0)process.exit(result.status||1);
+};
+run(['periksa.mjs',...(audio?['--audio']:[])]);
+if(audio){
+ const r=spawnSync('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=duration','-of','csv=p=0','public/narasi.wav'],{encoding:'utf8'});
+ if(r.status!==0||!(Math.abs(Number(r.stdout)-60)<=0.1))throw Error('Periksa ffprobe dan audio berdurasi 60 detik');
+}
+if(mode==='final')run(['qa/kontrol.mjs','final']);
+const dir=path.resolve('node_modules/@remotion/cli');
+const cli=path.join(dir,JSON.parse(read(path.join(dir,'package.json'))).bin.remotion);
+const frame=Number(arg??1020);
+if(mode==='foto' && (!Number.isInteger(frame)||frame<0||frame>=1800))throw Error('Gunakan frame 0–1799');
+const photo=mode==='foto';
+const output='out/'+(photo?'frame-'+frame+'.png':mode+(audio?'-audio':'-tanpa-audio')+'.mp4');
+if(fs.existsSync(output))throw Error('Pindahkan hasil lama terlebih dahulu: '+output);
+const flags=photo?['--frame='+frame]:['--concurrency='+workers,'--codec=h264','--crf=16',...(mode==='preview'?['--frames=900-1049']:[])];
+if(process.env.REMOTION_BROWSER) flags.push('--browser-executable='+process.env.REMOTION_BROWSER);
+run([cli,photo?'still':'render','src/index.jsx','PanelSurya',output,'--props='+JSON.stringify({suara:audio,takarir:true}),...flags]);

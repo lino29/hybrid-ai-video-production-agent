@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+out/
+dist/
+bukti/
+*.log
+*.zip
+*.mp4
+*.wav
+*.mp3
+*.webm

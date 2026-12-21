@@ -1,0 +1,1 @@
+Letakkan rekaman lokal 60 detik bernama narasi.wav di sini untuk mode bersuara. Jangan unggah rekaman ke repositori.

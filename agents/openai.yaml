@@ -1,0 +1,15 @@
+interface:
+  display_name: Hybrid AI Video Production Agent
+  short_description: Buat video 3D, proyek animasi, atau storyboard pembelajaran
+  default_prompt: Gunakan $hybrid-ai-video-production-agent untuk membuat video 3D
+    tentang pengembunan pada gelas es bagi kelas X SMK dengan jalur produksi terbaik
+    yang tersedia.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

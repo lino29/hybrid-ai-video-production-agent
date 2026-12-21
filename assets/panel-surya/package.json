@@ -1,0 +1,27 @@
+{
+  "name": "suryaremotion",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "remotion studio src/index.jsx",
+    "render": "node render.mjs final",
+    "test": "node periksa.mjs",
+    "takarir": "node periksa.mjs --srt",
+    "preview": "node render.mjs preview",
+    "foto": "node render.mjs foto",
+    "profil": "node render.mjs profil"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/plus-jakarta-sans": "5.3.1",
+    "@remotion/cli": "4.0.551",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.551",
+    "three": "0.180.0"
+  },
+  "private": true
+}

@@ -1,0 +1,21 @@
+# Remotion dan sinkronisasi suara
+
+## Buat satu garis waktu
+
+1. Tetapkan konsep dan gambar pembuka. Susun naskah lisan serta sketsa adegan bersama. Baca keras dan periksa ketepatan konsep sebelum membuat animasi rinci. Jika ada rekaman guru atau MP4 dengan suara yang ingin dipertahankan, transkripsikan dan gunakan waktunya langsung. Hindari mengganti suara tanpa diminta.
+2. Gunakan rekaman panduan untuk animasi kasar. Kunci rekaman final sebelum mengatur gerak secara rinci. Dengarkan tiap frasa dan catat awal, akhir, istilah kunci, objek, peristiwa dan jeda. Deteksi senyap hanya membantu menemukan batas frasa. Jangan menyebutnya pengukuran per kata. Jika baru ada naskah, berikan penanda waktu sementara. Bedakan naskah, suara dan takarir. Mengubah takarir saja tidak mengubah ucapan.
+3. Hubungkan tiap frasa dengan satu perubahan yang bisa dilihat. Buat peta waktu dalam detik dan hitung bingkai dari waktu absolut pada fps komposisi. Untuk interval setengah terbuka gunakan awal inklusif dan akhir eksklusif. Jangan menjumlahkan durasi yang telah dibulatkan. Jika suara berubah, periksa kembali seluruh penanda sesudah perubahan, gerak, jeda dan akhir video.
+4. Berikan teks narasi bertanda waktu yang mudah diubah, misalnya JSON dan SRT. Takarir mengikuti suara per frasa tanpa menutupi mekanisme. Gunakan lapisan layar terpisah untuk teks. Gunakan garis penunjuk yang mengikuti proyeksi objek bila label perlu bergerak.
+
+## Arahkan kamera ke objek
+
+- Catat titik awal, waktu tiba, koordinat sasaran, jarak, sudut, waktu menahan dan arah keluar tiap sorotan. Ikuti pusat objek yang dibahas, termasuk saat objek bergerak. Gunakan koordinat dunia dan kamera perspektif untuk geometri 3D. Untuk rekaman 2D, pakai pelacakan titik fokus dan batasi potongan agar tidak memperbesar takarir bawaan.
+- Mulai mendekat sebelum istilah kunci. Atur kamera agar sudah tiba saat istilah terdengar. Coba 0,4–1,2 detik untuk mendekat dan tahan selama penjelasan. Ubah sesuai jarak dan kecepatan bicara. Gunakan percepatan serta perlambatan halus. Biarkan gerakan benda memperlihatkan proses saat kamera tenang. Kembali ke gambaran utuh untuk memperlihatkan hubungan sebab-akibat. Hindari pembesaran berulang jika fokus belum berubah.
+- Contoh untuk “elektron mengalir melalui kabel dan lampu” adalah mulai dengan rangkaian utuh, susuri kabel, capai lampu pada kata “lampu”, tahan pada filamen. Periksa bingkai sebelum, saat dan setelah kata kunci. Pastikan sorotan tidak tertutup teks. Jika gerak menyiratkan proses terbalik saat diulang, pudarkan objek dahulu lalu mulai peragaan kedua.
+
+## Siapkan proyek
+
+- Gunakan Remotion sebagai pilihan awal penyuntingan dan render. Jika pengguna menentukan perangkat lain, ikuti pilihan tersebut. Pertahankan jalur perencanaan, proyek dan MP4. Bahkan jika hanya rencana yang diminta, catat titik fokus dan waktu tiba. Bila diminta proyek, berikan sumber siap buka terlepas dari ketersediaan render.
+- Gunakan komposisi dengan ukuran, fps dan durasi yang cocok, ambil nomor bingkai melalui useCurrentFrame() di tingkat komposisi dan useVideoConfig() untuk fps. Turunkan posisi kamera, gerak objek, takarir dan penanda dari bingkai yang sama. Ingat bahwa waktu dalam Sequence relatif terhadap awalnya. Hindari jam sistem, perulangan animasi yang bergantung waktu nyata dan angka acak tanpa benih tetap.
+- Pisahkan data narasi, aksi dan lintasan kamera dari komponen visual. Pakai audio lokal melalui staticFile dan komponen audio yang sesuai versi. Buat tombol atau properti untuk menonaktifkan takarir bila memungkinkan. Hindari jalur absolut dan dependensi global. Samakan versi remotion dan paket @remotion terkait. Sertakan package.json, berkas kunci dependensi, aset yang dibutuhkan, kode, petunjuk menjalankan, dan batasan. Jangan sertakan node_modules, kunci akses atau cache.
+- Uji pemasangan, cuplikan perpindahan fokus, sinkronisasi audio dan tampilan pada resolusi sasaran. Periksa awal dan akhir ucapan, ukuran dan durasi, teks ganda, serta salah arah gerak. Bandingkan suara render dengan rekaman sumber saat mempertahankan audio. Jika perangkat gagal, perbaiki atau sediakan proyek yang bisa diteruskan beserta status uji. Bedakan MP4 yang dirender Remotion dari pratinjau alat lain.

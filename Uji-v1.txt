@@ -1,0 +1,49 @@
+HYBRID AI VIDEO PRODUCTION AGENT
+Panduan instalasi dan uji coba • 21 Desember 2026
+
+Unggah hybrid-ai-video-production-agent.zip ke agen tujuan. Jika agen memiliki menu impor Skill, gunakan menu itu. Jika agen dapat mengelola berkas dan memasang Skill, kirim Perintah 1 bersama ZIP. Salin perintah secara bertahap agar Anda dapat memeriksa responsnya.
+
+1. PERINTAH INSTALASI
+
+Pasang Skill pribadi hybrid-ai-video-production-agent dari arsip ZIP terlampir dengan mekanisme instalasi yang didukung lingkunganmu. Periksa isi arsip sebelum menjalankan skrip. Pertahankan satu folder hybrid-ai-video-production-agent dengan SKILL.md tepat di dalamnya, beserta folder references, scripts, agents dan assets. Hindari folder ganda. Jangan menimpa Skill lain atau perubahan lokal tanpa memberi tahu saya. Jika versi yang sama sudah aktif, gunakan kembali.
+
+Baca SKILL.md, references/pengaturan.md, references/remotion.md dan references/produksi.md. Verifikasi bahwa agen bisa menemukan dan memuatnya setelah instalasi. Laporkan status instalasi, nama pemanggilan yang benar untuk platformmu, dan kemampuan yang benar-benar tersedia untuk penyusunan storyboard, proyek Remotion, ekspor MP4, suara dan pemeriksaan hasil. Periksa Python 3, Node.js, npm, Remotion, FFmpeg dan ffprobe jika lingkungan memungkinkan. Jangan memasang perangkat tambahan atau membuat video dalam tahap ini.
+
+Jika pemasangan permanen tidak didukung, gunakan petunjuk arsip sebagai panduan sesi ini dan katakan dengan jelas bahwa statusnya hanya berlaku untuk sesi ini. Jangan mengklaim berhasil memasang jika hanya dapat membaca ZIP.
+
+2. UJI MENU TANPA RENDER
+
+Gunakan Hybrid AI Video Production Agent. Saya ingin membuat video 3D tentang cara kerja panel surya untuk kelas X SMK, berdurasi 15 detik, berbahasa Indonesia dan tanpa musik. Jalankan langkah pertama saja, lalu tunggu jawaban saya. Jangan membuat berkas atau merender video.
+
+Hasil yang diharapkan
+Agen menampilkan pilihan ukuran A–G, termasuk A 1080 × 1920, B 1920 × 1080 dan G ukuran khusus. Durasi 15 detik serta pilihan tanpa musik tetap dipertahankan. Agen menunggu jawaban Anda.
+
+3. UJI STORYBOARD TANPA RENDER
+
+Saya pilih B, 1920 × 1080, 30 fps, zoom halus mengikuti kata kunci, narasi Indonesia dan takarir aktif. Pertahankan durasi 15 detik dan tanpa musik. Untuk uji ini, buat hanya storyboard dalam chat. Sertakan narasi per frasa, waktu mulai dan akhir, objek sasaran, kapan kamera tiba, teks layar dan gerakan. Jangan membuat proyek atau MP4.
+
+Hasil yang diharapkan
+Agen tidak mengulang pertanyaan ukuran. Adegan berjumlah 15 detik atau 450 bingkai. Waktu ucapan ditandai sebagai perkiraan apabila belum ada rekaman suara.
+
+4. UJI PRODUKSI OPSIONAL
+
+Kirim perintah ini hanya bila Anda siap membuat proyek atau merender video.
+
+Lanjutkan storyboard tadi dalam proyek Remotion yang dapat diedit. Pertahankan pengaturan yang saya pilih. Pisahkan data narasi, kamera dan aksi. Gunakan rekaman yang tersedia atau suara sintetis bahasa Indonesia jika didukung dan diizinkan. Sinkronkan kata kunci dan sasaran zoom. Jika alat tersedia, render MP4, periksa ukuran, fps, durasi, audio dan takarir, lalu serahkan proyek serta hasilnya. Jika ada bagian yang belum bisa dijalankan, serahkan yang berhasil dan jelaskan batasannya. Jangan membeli kredit atau mengunggah materi ke layanan luar tanpa izin.
+
+JIKA AGEN TIDAK BISA MEMBUKA ZIP
+
+Ekstrak folder di komputer. Jika agen menerima berkas teks saja, unggah SKILL.md dan tiga berkas Markdown dari references. Minta agen mengikuti keempat dokumen selama sesi ini. Agen yang hanya dapat menjawab lewat teks tetap dapat menyusun naskah, storyboard dan arahan produksi. Uji kembali di percakapan baru untuk memeriksa apakah instalasi benar-benar tersimpan.
+
+ISI PAKET
+
+SKILL.md                          Instruksi utama
+references/pengaturan.md          Menu resolusi dan opsi produksi
+references/remotion.md            Sinkronisasi narasi, kamera dan Remotion
+references/produksi.md            Tiga jalur produksi dan pemeriksaan hasil
+scripts/route.py                  Pemilihan jalur dari kemampuan yang dilaporkan
+scripts/check_video.py            Pemeriksaan teknis MP4 dengan FFmpeg dan ffprobe
+agents/openai.yaml                Informasi tampilan untuk agen yang mendukungnya
+assets/icon.svg                   Ikon Skill
+
+ZIP berisi Skill dan dua skrip pendukung. Aplikasi Remotion, perangkat render, layanan suara, kredensial dan contoh video tidak disertakan.

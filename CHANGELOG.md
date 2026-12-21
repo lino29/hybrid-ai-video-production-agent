@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.1.0-beta.1 · 22 Desember 2026
+
+- Paket [v2.1.0-beta.1](hybrid-ai-video-production-agent-v2.1.0-beta.1.zip) tersedia bersama alias unduhan terbaru, manifes dan SHA-256.
+- Pemetaan frasa dan storyboard final, pemeriksaan kondisi tiap frame, hubungan port, kamera dan lapisan penghalang.
+- Pemeriksaan bukti cuplikan yang terikat pada revisi sumber, penghentian ekspor melalui jalur render yang dilengkapi kontrol.
+- Contoh panel surya, 16 uji unit dan 5 tahap pemeriksaan bukti sintetis. Pemeriksaan khusus Wi-Fi memerlukan kode sumber revisi yang cocok dan dependensinya.
+- Proyek baru perlu penghubung antara pemeriksaan dan gambar aktual. Peninjau tetap memeriksa isi gambar, istilah, gerakan dan pelafalan.
+
 ## v2.0.0-beta.1 · 22 Desember 2026
 
 Versi uji. Memuat seluruh jalur versi awal dan penambahan berikut.

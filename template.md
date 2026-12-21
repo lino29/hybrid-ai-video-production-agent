@@ -8,6 +8,7 @@ Di folder salinan jalankan `npm ci`, `npm test` dan `npm run profil`. Perintah t
 - `npm start` untuk Studio. Audio awal nonaktif.
 - `npm run preview` menghasilkan cuplikan 30–35 detik tanpa suara. `npm run preview -- --audio` memakai suara lokal.
 - Untuk suara gunakan public/narasi.wav 60 detik sesuai src/narasi.json. Dengarkan dan selaraskan sebelum ekspor. Gunakan ffprobe. Jalankan `npm run takarir` untuk SRT.
-- `npm run render` mengekspor out/final-audio.mp4 dengan H.264 CRF 16 dan audio. Hasil lama dilindungi. Pindahkan hasil sebelumnya sebelum merender ulang.
+- Sebelum final lakukan pemeriksaan dan lengkapi bukti sesuai kontrol.md. Gunakan Node 22.12+ untuk membaca modul JSON. Contoh menyertakan 17 bagian dan waktu pemicu contoh yang perlu diperiksa ulang dengan rekaman aktual.
+- Setelah lulus, `npm run render` mengekspor out/final-audio.mp4 dengan H.264 CRF 16 dan audio. Hasil lama dilindungi. Pindahkan hasil sebelumnya sebelum merender ulang.
 
 Perubahan durasi atau rasio memerlukan penataan ulang. Sesuaikan src/index.jsx (komposisi, judul, takarir dan progres), src/dunia.js (proyeksi, pembingkaian dan objek), src/kamera.json, src/narasi.json, src/aksi.json serta batas waktu dalam periksa.mjs dan render.mjs. Untuk format vertikal periksa setiap sasaran kamera dan lebar takarir. Jangan sekadar meregangkan gambar. Contoh ini tidak menyintesis narasi.

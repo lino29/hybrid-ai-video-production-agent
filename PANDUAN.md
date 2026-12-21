@@ -1,16 +1,26 @@
 # Panduan uji untuk guru dan agen
 
-## Memilih paket
+## Unduh dan aktifkan di Muse
 
-Pilih v2.0.0-beta.1 untuk uji baru. Gunakan v1.0.0 untuk membandingkan perilaku sebelumnya dengan [panduan awal](Uji-v1.txt). Simpan salinan proyek lama. Jangan aktifkan dua versi dengan nama yang sama dalam satu sesi. Pada repositori privat, agen perlu akses baca yang diizinkan. ZIP dapat diunggah langsung ke agen untuk menghindari berbagi kredensial.
+> Unduh https://raw.githubusercontent.com/lino29/hybrid-ai-video-production-agent/main/latest.json lalu ambil ZIP dari download_url pada manifes tersebut. Pastikan alamat paket berada di https://raw.githubusercontent.com/lino29/hybrid-ai-video-production-agent/main/ dan SHA-256 arsip cocok dengan sha256. Ekstrak ke folder versi baru. Cocokkan VERSION dengan version pada manifes. Baca SKILL.md dan references/kontrol.md lalu aktifkan hanya versi ini di Muse. Simpan versi lama secara terpisah. Jalankan node --test assets/qa/uji.mjs dan python3 scripts/review.py tools dari folder skill. Laporkan versi aktif, hasil uji dan apakah instalasi tersimpan atau hanya berlaku untuk sesi ini. Jangan buat video dulu.
 
-## Menghubungkan Muse
+Agen dapat menggunakan [latest.zip](https://raw.githubusercontent.com/lino29/hybrid-ai-video-production-agent/main/latest.zip) jika tidak perlu memilih versi. Cocokkan dengan [latest.json](latest.json) sebelum mengekstrak di folder baru. Jika berbeda, gunakan URL versi dari manifes. Hentikan bila verifikasi masih gagal. Bila Muse tidak bisa menyimpan skill, gunakan folder tersebut untuk sesi aktif.
 
-Unggah ZIP versi yang dipilih. Jika agen tidak dapat membukanya, ekstrak folder dan berikan SKILL.md beserta references untuk sesi teks. Sertakan scripts dan assets jika agen dapat menjalankan program. Pastikan SKILL.md terletak langsung di dalam folder hybrid-ai-video-production-agent. Sesuaikan lokasi impor dengan platform.
+## Uji kontrol v2.1.0-beta.1
 
-> Baca paket yang saya unggah. Sebutkan versi dari isi paket atau nama arsip. Periksa apakah instalasi berlaku untuk sesi ini atau dapat dimuat kembali. Jelaskan alat yang tersedia. Jangan membeli kredit, mengunggah rekaman atau membuat video.
+Gunakan Node.js 22.12+, Python 3.10+, FFmpeg dan ffprobe. Dari folder yang berisi SKILL.md jalankan perintah berikut.
 
-Uji di sesi baru bila ingin memeriksa apakah instalasi tersimpan.
+```sh
+node --test assets/qa/uji.mjs
+node assets/qa/uji-bukti.mjs
+python3 scripts/review.py tools
+```
+
+Harapkan 16 uji unit lulus dan 5 tahap bukti sintetis lulus. Jika menyiapkan video sendiri, ikuti [integrasi kontrol](kontrol.md). Uji bukti membuat klip sementara. Contoh panel surya memerlukan pemasangan dependensi sesuai [panduan](template.md).
+
+## Uji naskah dan storyboard final
+
+> Saya sudah memiliki naskah, audio dan storyboard final. Pertahankan kata, urutan adegan, aksi dan hasil yang wajib terlihat. Petakan waktu, kamera dan bukti tiap adegan. Laporkan konflik sebelum mengubah isi. Berhenti setelah rencana.
 
 ## Uji 1 · Menu dan storyboard
 
@@ -59,11 +69,4 @@ Kode keluar 0 berarti pemeriksaan terkait berhasil. Nilai 1 menandakan temuan da
 
 ## Berpindah versi
 
-Untuk uji lewat Git, ekstrak arsip source-v1.0.0.zip atau source-v2.0.0-beta.1.zip dari salinan masing-masing versi terlebih dahulu. Simpan proyek di luar folder Skill. Nonaktifkan Beta pada agen uji, lalu impor kembali ZIP v1.0.0 di sesi bersih. Jangan menimpa pekerjaan lokal. Untuk membandingkan kedua versi melalui Git, dari folder utama repositori jalankan perintah berikut pada dua lokasi baru.
-
-```sh
-git worktree add --detach ../uji-awal v1.0.0
-git worktree add --detach ../uji-beta v2.0.0-beta.1
-```
-
-Dalam arsip yang telah diekstrak, gunakan subfolder skills/hybrid-ai-video-production-agent dari satu lokasi per sesi. Samakan prompt, rekaman, ukuran, durasi dan fps sebelum membandingkan hasil.
+Simpan proyek di luar folder skill. Untuk perbandingan ambil arsip terdahulu dari [halaman utama](README.md), ekstrak ke folder baru, lalu aktifkan hanya satu versi per sesi. Samakan prompt, rekaman, durasi, ukuran dan fps.

@@ -1,26 +1,52 @@
-name: Penataan sumber v2.1
+name: Validasi skill
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/validation.yml']
+  pull_request:
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  migrate:
-    if: github.repository == 'lino29/hybrid-ai-video-production-agent'
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-      - name: Periksa arsip dan pindahkan sumber
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Periksa struktur dan versi
         run: |
-          echo '5ac761df95899091dd8134b39cdc8bcaf4e67e261e2038c523679c9163fd9f95  penataan.py' | sha256sum -c -
-          python3 penataan.py
-          git add -A
-          test "$(git ls-files | wc -l)" -eq 46
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Tata sumber skill, pisahkan dokumentasi dan arahkan unduhan ke Releases'
-          git push origin HEAD:main
+          test -s SKILL.md
+          test -d agents
+          test -z "$(git ls-files '*.zip')"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          info = json.loads(Path('latest.json').read_text())
+          version = Path('VERSION').read_text().strip()
+          assert version == info['version']
+          assert info['download_url'].endswith('/releases/download/v' + version + '/' + info['file'])
+          for doc in [Path('README.md'), *Path('docs').glob('*.md')]:
+              for target in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
+                  if '://' not in target:
+                      assert (doc.parent / target.split('#')[0]).exists(), (doc, target)
+          PY
+      - name: Siapkan FFmpeg
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Uji kontrol dan bukti sintetis
+        run: |
+          python3 scripts/review.py tools
+          node --test assets/qa/uji.mjs
+          node assets/qa/uji-bukti.mjs
+      - name: Periksa adegan contoh panel surya
+        working-directory: assets/panel-surya
+        run: |
+          node periksa.mjs
+          node qa/kontrol.mjs plan

@@ -1,0 +1,26 @@
+name: Penataan sumber v2.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/validation.yml']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.repository == 'lino29/hybrid-ai-video-production-agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Periksa arsip dan pindahkan sumber
+        run: |
+          echo '5ac761df95899091dd8134b39cdc8bcaf4e67e261e2038c523679c9163fd9f95  penataan.py' | sha256sum -c -
+          python3 penataan.py
+          git add -A
+          test "$(git ls-files | wc -l)" -eq 46
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Tata sumber skill, pisahkan dokumentasi dan arahkan unduhan ke Releases'
+          git push origin HEAD:main
